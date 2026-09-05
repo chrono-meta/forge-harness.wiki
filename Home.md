@@ -16,6 +16,8 @@
 |---|---|
 | [현황판 — 4대 엔진](Status-Board) | 각 엔진의 등급, **무엇이 그걸 증명했나**, 그리고 **아직 안 재진 것** |
 | [부재가 «통과»로 렌더된다](Absence-Renders-As-Pass) | 하루에 여섯 자리에서 같은 얼굴로 나온 결함 부류와 그 처방 |
+| [검증 환경 ≠ 실행 환경](Verification-Env-Is-Not-Runtime-Env) | 무인 잡 둘이 «첫 실사용»에서 같은 날 깨진 부류 — 레인은 초록이었고 죽은 것은 «어디서 검증했나」 |
+| [모델 등급 × 이폴트 — 무엇을 얻나](Model-Tier-Effort-Expectations) | Sonnet/Opus/Fable × medium/xhigh/max 에서 FH 가 주는 것과 안 변하는 것 — 칸마다 실측/관측/기대 표기 |
 
 ## 이 위키의 규칙
 ```
