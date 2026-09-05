@@ -19,6 +19,7 @@
 | [검증 환경 ≠ 실행 환경](Verification-Env-Is-Not-Runtime-Env) | 무인 잡 둘이 «첫 실사용»에서 같은 날 깨진 부류 — 레인은 초록이었고 죽은 것은 «어디서 검증했나」 |
 | [모델 등급 × 이폴트 — 무엇을 얻나](Model-Tier-Effort-Expectations) | Sonnet/Opus/Fable × medium/xhigh/max 에서 FH 가 주는 것과 안 변하는 것 — 칸마다 실측/관측/기대 표기 |
 | [deny 훅의 두 층 degrade](Deny-Hook-Two-Layer-Degrade) | 나가는 질의를 막는 첫 deny 훅 — 판정보다 «못 쟀을 때 어느 쪽으로 넘어지나»가 설계였고, 설치 형태에 따라 둘로 갈렸다 |
+| [운영자 발화 착지 채널](Utterance-Landing-Channel) | «질문하기» 엔진의 받는 절반에 계기를 붙인 기록 — 사전등록 sim 의 귀속 보류, 첫 실사용이 잡은 미착지, 남은 한계 |
 
 ## 이 위키의 규칙
 ```
