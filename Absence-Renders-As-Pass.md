@@ -1,11 +1,10 @@
-# 부재가 «통과»로 렌더된다 — 한 얼굴, 여섯 자리
+# 재지 못한 것을 «통과»로 보고하는 검사 — 한 얼굴, 여섯 자리
 
-> *One failure shape, found six times in a single day across six unrelated files: **a check that
-> cannot measure something renders that inability as a pass.** The fix is never "count better" —
-> it is to give absence a name and a distinct exit code.*
+> **쉽게 말하면**: 검사가 어떤 것을 *측정하지 못했는데* 그 사실을 «통과»나 «0건»으로 보여 주는 결함입니다. 고치는 방법은 «더 잘 세기»가 아니라, 측정 못 한 상태에 이름을 주고 종료 코드를 따로 두는 것입니다.
+>
+> *One failure shape, found six times in a single day across six unrelated files: **a check that cannot measure something renders that inability as a pass.** The fix is never "count better" — it is to give absence a name and a distinct exit code.*
 
-**2026-09-01 실측.** 하루에 잡은 결함 여섯이 **전부 같은 형태**였다. 파일도 층도 다른데
-얼굴이 하나다. 그래서 개별 수리가 아니라 **부류**로 적는다.
+FH 저장소에서 하루(2026-09-01) 동안 잡은 결함 여섯이 모두 이 형태였습니다. 파일도 층도 다른데 얼굴이 하나여서 개별 수리가 아니라 **부류**로 적습니다. 아래 표의 «채점기·가드·스캔»은 FH 안의 검사 도구들을 뜻합니다.
 
 ## 여섯 자리
 

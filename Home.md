@@ -1,30 +1,62 @@
-환영합니다, forge-harness Wiki
+# forge-harness (FH)
 
-> *FH is a governance/verification meta-harness for Claude Code. This wiki carries the **living
-> status** and the **reasoning behind it** — the repo carries the canon.*
+**FH is a meta-harness for [Claude Code](https://github.com/anthropics/claude-code): it helps you build harnesses and skills — the rules, gates and memory a project needs — and checks them before they ship.**
 
-🟥 **여기와 저장소의 역할이 다르다.**
+A *harness* is what you wrap around an AI agent in one project so it stops needing the same instructions every session: rules it follows, checks that block bad changes, and a record of what it learned. A *meta*-harness is the one that builds and verifies those, project after project.
+
+## Who it is for
+
+People who use Claude Code (or another coding agent) on real projects and are tired of repeating themselves, or of finding out too late that a change was wrong.
+
+## Start in 30 seconds
+
+Pick one door.
+
+**Just the gate** (no clone, no plugin, no Claude Code session; needs Node and a logged-in `claude` or `codex` CLI):
+
+```bash
+cd your-repo && npx --package @chrono-meta/fh-gate fh-gate
 ```
-저장소   정본 — 규칙·게이트·등급표 자체 (`CLAUDE.md` · `knowledge/shared/harness-core/`)
-릴리스   «무엇이 바뀌었나» — 버전당 한 번
-🟢 위키  «지금 어떤 상태이고 왜 그런가» — 계속 갱신된다. 이유와 **미측정**을 같이 적는다
+
+It reviews the `git diff` of the current repo and prints a typed verdict: `PASS | PENDING | BLOCKED | ESCALATE`.
+
+**The whole harness, inside Claude Code:**
+
+```bash
+claude plugin marketplace add https://github.com/chrono-meta/forge-harness.git
+claude plugin install -s user fh-meta@forge-harness
+git clone https://github.com/chrono-meta/forge-harness.git ~/projects/forge-harness
+cd ~/projects/forge-harness && claude          # then type: hi
 ```
 
-## 페이지
+FH greets you with a short menu: create your first project, map an existing one, or read the guide. Full steps, requirements and what each door gives you: the [README](https://github.com/chrono-meta/forge-harness#quick-start).
 
-| 페이지 | 무엇 |
+## What you get
+
+| You get | In practice |
 |---|---|
-| [FH 전체 지도](FH-Whole-Map) | 무엇인가 · 어떻게 구현(노드=실재 경로) · 왜 믿을 만한가 · 어디가 운영자 로컬인가 — 그림 3장 미리보기, 인터랙티브 판은 [Pages](https://chrono-meta.github.io/forge-harness/) |
-| [현황판 — 4대 엔진](Status-Board) | 각 엔진의 등급, **무엇이 그걸 증명했나**, 그리고 **아직 안 재진 것** |
-| [부재가 «통과»로 렌더된다](Absence-Renders-As-Pass) | 하루에 여섯 자리에서 같은 얼굴로 나온 결함 부류와 그 처방 |
-| [검증 환경 ≠ 실행 환경](Verification-Env-Is-Not-Runtime-Env) | 무인 잡 둘이 «첫 실사용»에서 같은 날 깨진 부류 — 레인은 초록이었고 죽은 것은 «어디서 검증했나」 |
-| [모델 등급 × 이폴트 — 무엇을 얻나](Model-Tier-Effort-Expectations) | Sonnet/Opus/Fable × medium/xhigh/max 에서 FH 가 주는 것과 안 변하는 것 — 칸마다 실측/관측/기대 표기 |
-| [deny 훅의 두 층 degrade](Deny-Hook-Two-Layer-Degrade) | 나가는 질의를 막는 첫 deny 훅 — 판정보다 «못 쟀을 때 어느 쪽으로 넘어지나»가 설계였고, 설치 형태에 따라 둘로 갈렸다 |
-| [운영자 발화 착지 채널](Utterance-Landing-Channel) | «질문하기» 엔진의 받는 절반에 계기를 붙인 기록 — 사전등록 sim 의 귀속 보류, 첫 실사용이 잡은 미착지, 남은 한계 |
+| **A gate before merge** | A diff is judged before it lands and the verdict names what the change lost. It works on your own code, not only an agent's. |
+| **Memory that carries over** | `tracks/` keeps what each session learned, so session 2 starts where session 1 stopped. (Design intent; no measured benefit is published.) |
+| **Someone who picks the check for you** | Say "diagnose this project" and get a ranked list of what to fix. Nothing changes until you approve each item. |
 
-## 이 위키의 규칙
-```
-· 등급만 적지 않는다 — 이유 없는 등급은 릴리스노트다
-· 「아직 안 재진 것」을 지울 때는 **닫았다는 근거와 함께** 지운다
-· 표본의 한계를 같이 적는다. 한 저장소·한 저자의 관측을 일반 주장으로 올리지 않는다
-```
+What it cannot do is stated on the same page: [What it can and cannot do](https://github.com/chrono-meta/forge-harness#what-it-can-and-cannot-do).
+
+## Read more
+
+| If you want… | Go to |
+|---|---|
+| A first session, step by step (Korean) | [`docs/USER_GUIDE.md`](https://github.com/chrono-meta/forge-harness/blob/main/docs/USER_GUIDE.md) |
+| Commands and trigger phrases | [`CHEATSHEET.md`](https://github.com/chrono-meta/forge-harness/blob/main/CHEATSHEET.md) |
+| Which model tier gives what | [`docs/model_tier_expectations.md`](https://github.com/chrono-meta/forge-harness/blob/main/docs/model_tier_expectations.md) |
+| The whole picture, every node a real path | [`docs/map/FH_MAP.md`](https://github.com/chrono-meta/forge-harness/blob/main/docs/map/FH_MAP.md) · [interactive map](https://chrono-meta.github.io/forge-harness/) |
+| Maturity grades and why each holds | [`ship_readiness_gate.md`](https://github.com/chrono-meta/forge-harness/blob/main/knowledge/shared/harness-core/ship_readiness_gate.md) |
+| Why it exists, what it believes | [`docs/WHY.md`](https://github.com/chrono-meta/forge-harness/blob/main/docs/WHY.md) · [`docs/ETHOS.md`](https://github.com/chrono-meta/forge-harness/blob/main/docs/ETHOS.md) |
+| Contribute | [`docs/CONTRIBUTING.md`](https://github.com/chrono-meta/forge-harness/blob/main/docs/CONTRIBUTING.md) |
+
+## Wiki pages
+
+| Page | What it is |
+|---|---|
+| [When a check cannot measure, it must say so](Absence-Renders-As-Pass) | A failure pattern seen six times in one day: a check that could not measure something reported it as a pass, and how to fix that |
+
+The repository is the canon (rules, gates, grades). This wiki keeps only write-ups that make sense on their own.
