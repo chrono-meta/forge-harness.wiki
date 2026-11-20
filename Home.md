@@ -59,5 +59,6 @@ What it cannot do is stated on the same page: [What it can and cannot do](https:
 |---|---|
 | [FH gates and Claude Code auto mode](Gate-vs-Claude-Code-Auto-Mode) | Where the two overlap, where they differ, and why they are stacked rather than chosen between |
 | [When a check cannot measure, it must say so](Absence-Renders-As-Pass) | A failure pattern seen six times in one day: a check that could not measure something reported it as a pass, and how to fix that |
+| [Measured effects](Measured-Effects) | What was measured with a rule sealed in advance and came out ahead — and how many results did not, counted on the same page |
 
 The repository is the canon (rules, gates, grades). This wiki keeps only write-ups that make sense on their own.
